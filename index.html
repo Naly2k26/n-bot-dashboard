@@ -238,8 +238,41 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
     <div class="result" id="result-version"></div>
   </div>
 
+  <div class="command-card">
+    <div class="command-top">
+      <div>
+        <code>/rules</code>
+        <div class="command-description">Afficher les règles du groupe</div>
+      </div>
+      <button class="action" onclick="testCommand('/rules',this)">Tester</button>
+    </div>
+    <div class="result" id="result-rules"></div>
+  </div>
+
+  <div class="command-card">
+    <div class="command-top">
+      <div>
+        <code>/support</code>
+        <div class="command-description">Obtenir de l'aide</div>
+      </div>
+      <button class="action" onclick="testCommand('/support',this)">Tester</button>
+    </div>
+    <div class="result" id="result-support"></div>
+  </div>
+
+  <div class="command-card">
+    <div class="command-top">
+      <div>
+        <code>/owner</code>
+        <div class="command-description">Informations sur le propriétaire</div>
+      </div>
+      <button class="action" onclick="testCommand('/owner',this)">Tester</button>
+    </div>
+    <div class="result" id="result-owner"></div>
+  </div>
+
   <div class="card">
-    <h3>Autres commandes prévues</h3>
+    <h3>Commandes prévues</h3>
     <div class="item"><code>/ban</code><span class="tag">À configurer</span></div>
     <div class="item"><code>/warn</code><span class="tag">À configurer</span></div>
     <div class="item"><code>/ai</code><span class="tag">À configurer</span></div>
@@ -274,13 +307,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
     <h3>Informations générales</h3>
     <div class="item"><span>Nom du bot</span><strong>N_Bot</strong></div>
     <div class="item"><span>Thème</span><strong>Rose & blanc</strong></div>
-    <div class="item"><span>Version</span><strong>0.3</strong></div>
+    <div class="item"><span>Version</span><strong>0.4</strong></div>
   </div>
 </section>
 
 </main>
 
-<footer>N_Bot · Dashboard v0.3 · Made with ♡</footer>
+<footer>N_Bot · Dashboard v0.4 · Made with ♡</footer>
 
 <script>
 const API_URL = "https://n-bot-backend.onrender.com";
