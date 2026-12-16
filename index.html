@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>N_Bot — Dashboard</title>
+
+<style>
+
+:root {
+
+  --pink:#e98bb5;
+
+  --pink-light:#fff0f6;
+
+  --pink-soft:#fbe2ed;
+
+  --white:#ffffff;
+
+  --bg:#fffafd;
+
+  --text:#39323a;
+
+  --muted:#9a8d97;
+
+  --border:#f2e5ec;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;background:var(--bg);color:var(--text);
+
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+}
+
+header{
+
+  padding:25px 20px 20px;background:white;
+
+  border-bottom:1px solid var(--border);
+
+}
+
+.brand{display:flex;align-items:center;gap:13px}
+
+.logo{
+
+  width:45px;height:45px;border-radius:15px;
+
+  background:var(--pink-light);color:var(--pink);
+
+  display:grid;place-items:center;font-size:22px;font-weight:800;
+
+}
+
+h1{font-size:22px;margin:0;font-weight:750}
+
+.subtitle{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:1.5px}
+
+.status{margin-top:18px;font-size:12px;color:#c46c98}
+
+nav{
+
+  display:flex;gap:8px;overflow-x:auto;padding:13px;
+
+  background:white;border-bottom:1px solid var(--border);
+
+}
+
+nav button{
+
+  flex-shrink:0;border:0;background:transparent;
+
+  color:var(--muted);padding:11px 14px;border-radius:12px;
+
+  font-size:13px;
+
+}
+
+nav button.active{background:var(--pink-light);color:#c45d91;font-weight:700}
+
+main{padding:21px 17px;max-width:850px;margin:auto}
+
+h2{font-size:21px;margin:5px 0 7px}
+
+h3{font-size:15px;margin:0 0 14px}
+
+.muted{font-size:13px;color:var(--muted);line-height:1.5}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+
+.card{
+
+  background:white;border:1px solid var(--border);
+
+  border-radius:17px;padding:17px;margin-bottom:13px;
+
+  box-shadow:0 3px 15px #e9cbd81a;
+
+}
+
+.stat{font-size:25px;font-weight:750;margin:12px 0 5px}
+
+.stat-label{font-size:12px;color:var(--muted)}
+
+.pink{color:#d875a4}
+
+.tag{
+
+  display:inline-block;background:var(--pink-light);
+
+  color:#c45d91;padding:6px 9px;border-radius:20px;font-size:11px;
+
+}
+
+.item{
+
+  display:flex;justify-content:space-between;align-items:center;
+
+  gap:10px;padding:14px 0;border-bottom:1px solid var(--border);
+
+  font-size:13px;
+
+}
+
+.item:last-child{border:0}
+
+code{color:#c45d91;background:var(--pink-light);padding:4px 7px;border-radius:6px}
+
+.action{
+
+  background:var(--pink);color:white;border:0;
+
+  border-radius:10px;padding:12px 15px;font-weight:650;
+
+}
+
+input{
+
+  width:100%;padding:13px;border:1px solid var(--border);
+
+  border-radius:10px;background:white;margin:10px 0;
+
+}
+
+.page{display:none}
+
+.page.active{display:block}
+
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+
+@media(min-width:600px){
+
+  .grid{grid-template-columns:repeat(4,1fr)}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="brand">
+
+    <div class="logo">N</div>
+
+    <div>
+
+      <h1>N_Bot</h1>
+
+      <div class="subtitle">YOUR WHATSAPP ASSISTANT</div>
+
+    </div>
+
+  </div>
+
+  <div class="status">● Tableau de bord — Mode démo</div>
+
+</header>
+
+<nav>
+
+  <button class="active" onclick="showPage('home',this)">Accueil</button>
+
+  <button onclick="showPage('commands',this)">Commandes</button>
+
+  <button onclick="showPage('moderation',this)">Modération</button>
+
+  <button onclick="showPage('ai',this)">IA</button>
+
+  <button onclick="showPage('settings',this)">Paramètres</button>
+
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+
+  <h2>Bonjour ! ♡</h2>
+
+  <p class="muted">Bienvenue dans ton espace N_Bot.</p>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="stat pink">00</div>
+
+      <div class="stat-label">Messages reçus</div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="stat pink">00</div>
+
+      <div class="stat-label">Commandes utilisées</div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="stat pink">00</div>
+
+      <div class="stat-label">Groupes</div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="stat pink">OFF</div>
+
+      <div class="stat-label">État du bot</div>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h3>État du système</h3>
+
+    <div class="item"><span>Connexion WhatsApp</span><span class="tag">Non connecté</span></div>
+
+    <div class="item"><span>Intelligence artificielle</span><span class="tag">En attente</span></div>
+
+    <div class="item"><span>Hébergement</span><span class="tag">Non configuré</span></div>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Bienvenue sur ton dashboard</h3>
+
+    <p class="muted">Ton futur bot, tes commandes et tes paramètres seront regroupés ici.</p>
+
+  </div>
+
+</section>
+
+<section id="commands" class="page">
+
+  <h2>Commandes</h2>
+
+  <p class="muted">Les commandes prévues pour N_Bot.</p>
+
+  <div class="card">
+
+    <div class="item"><code>/help</code><span>Aide générale</span></div>
+
+    <div class="item"><code>/menu</code><span>Menu principal</span></div>
+
+    <div class="item"><code>/ban</code><span>Gestion des membres</span></div>
+
+    <div class="item"><code>/warn</code><span>Avertissement</span></div>
+
+    <div class="item"><code>/ai</code><span>Réponse intelligente</span></div>
+
+    <div class="item"><code>/ping</code><span>État du bot</span></div>
+
+  </div>
+
+</section>
+
+<section id="moderation" class="page">
+
+  <h2>Modération</h2>
+
+  <p class="muted">Les outils de gestion des groupes.</p>
+
+  <div class="card">
+
+    <div class="item"><span>Anti-spam</span><span class="tag">À configurer</span></div>
+
+    <div class="item"><span>Messages de bienvenue</span><span class="tag">À configurer</span></div>
+
+    <div class="item"><span>Avertissements</span><span class="tag">À configurer</span></div>
+
+    <div class="item"><span>Gestion des administrateurs</span><span class="tag">À configurer</span></div>
+
+  </div>
+
+</section>
+
+<section id="ai" class="page">
+
+  <h2>Intelligence artificielle</h2>
+
+  <p class="muted">Configuration du futur assistant IA.</p>
+
+  <div class="card">
+
+    <h3>Assistant N_Bot</h3>
+
+    <span class="tag">Non configuré</span>
+
+    <p class="muted">L'IA pourra être configurée pour répondre aux messages selon tes préférences.</p>
+
+  </div>
+
+</section>
+
+<section id="settings" class="page">
+
+  <h2>Paramètres</h2>
+
+  <p class="muted">Personnalisation de ton bot.</p>
+
+  <div class="card">
+
+    <h3>Informations générales</h3>
+
+    <div class="item"><span>Nom du bot</span><strong>N_Bot</strong></div>
+
+    <div class="item"><span>Thème</span><strong>Rose & blanc</strong></div>
+
+    <div class="item"><span>Version</span><strong>0.1</strong></div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>N_Bot · Dashboard v0.1 · Made with ♡</footer>
+
+<script>
+
+function showPage(id,button){
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  button.classList.add('active');
+
+}
+
+</script>
+
+</body>
+
+</html>
