@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>N_Bot — Dashboard</title>
+
 <style>
 :root {
   --pink:#e98bb5;
@@ -70,8 +71,27 @@ h3{font-size:15px;margin:0 0 14px}
 code{color:#c45d91;background:var(--pink-light);padding:4px 7px;border-radius:6px}
 .action{
   background:var(--pink);color:white;border:0;
-  border-radius:10px;padding:12px 15px;font-weight:650;
+  border-radius:10px;padding:11px 15px;font-weight:650;
+  cursor:pointer;font-size:12px;
 }
+.action:disabled{opacity:.55;cursor:wait}
+.command-card{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:15px;margin-bottom:12px;
+}
+.command-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+}
+.command-description{font-size:12px;color:var(--muted);margin-top:10px}
+.result{
+  display:none;margin-top:13px;padding:13px;
+  background:var(--pink-light);border-radius:11px;
+  font-size:13px;line-height:1.5;white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.result.visible{display:block}
+.result.error{background:#fff0f0;color:#a33}
 input{
   width:100%;padding:13px;border:1px solid var(--border);
   border-radius:10px;background:white;margin:10px 0;
@@ -84,6 +104,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -106,6 +127,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 </nav>
 
 <main>
+
 <section id="home" class="page active">
   <h2>Bonjour ! ♡</h2>
   <p class="muted">Bienvenue dans ton espace N_Bot.</p>
@@ -153,14 +175,74 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 
 <section id="commands" class="page">
   <h2>Commandes</h2>
-  <p class="muted">Les commandes prévues pour N_Bot.</p>
+  <p class="muted">Teste directement les réponses de N_Bot depuis ton dashboard !</p>
+
   <div class="card">
-    <div class="item"><code>/help</code><span>Aide générale</span></div>
-    <div class="item"><code>/menu</code><span>Menu principal</span></div>
-    <div class="item"><code>/ban</code><span>Gestion des membres</span></div>
-    <div class="item"><code>/warn</code><span>Avertissement</span></div>
-    <div class="item"><code>/ai</code><span>Réponse intelligente</span></div>
-    <div class="item"><code>/ping</code><span>État du bot</span></div>
+    <h3>Console de commandes</h3>
+    <p class="muted">Chaque bouton envoie une vraie requête à ton serveur Render.</p>
+    <span class="tag" id="command-server-status">Vérification du serveur...</span>
+  </div>
+
+  <div class="command-card">
+    <div class="command-top">
+      <div>
+        <code>/help</code>
+        <div class="command-description">Aide générale</div>
+      </div>
+      <button class="action" onclick="testCommand('/help',this)">Tester</button>
+    </div>
+    <div class="result" id="result-help"></div>
+  </div>
+
+  <div class="command-card">
+    <div class="command-top">
+      <div>
+        <code>/menu</code>
+        <div class="command-description">Afficher le menu principal</div>
+      </div>
+      <button class="action" onclick="testCommand('/menu',this)">Tester</button>
+    </div>
+    <div class="result" id="result-menu"></div>
+  </div>
+
+  <div class="command-card">
+    <div class="command-top">
+      <div>
+        <code>/ping</code>
+        <div class="command-description">Vérifier la réponse du bot</div>
+      </div>
+      <button class="action" onclick="testCommand('/ping',this)">Tester</button>
+    </div>
+    <div class="result" id="result-ping"></div>
+  </div>
+
+  <div class="command-card">
+    <div class="command-top">
+      <div>
+        <code>/info</code>
+        <div class="command-description">Présentation de N_Bot</div>
+      </div>
+      <button class="action" onclick="testCommand('/info',this)">Tester</button>
+    </div>
+    <div class="result" id="result-info"></div>
+  </div>
+
+  <div class="command-card">
+    <div class="command-top">
+      <div>
+        <code>/version</code>
+        <div class="command-description">Version actuelle du bot</div>
+      </div>
+      <button class="action" onclick="testCommand('/version',this)">Tester</button>
+    </div>
+    <div class="result" id="result-version"></div>
+  </div>
+
+  <div class="card">
+    <h3>Autres commandes prévues</h3>
+    <div class="item"><code>/ban</code><span class="tag">À configurer</span></div>
+    <div class="item"><code>/warn</code><span class="tag">À configurer</span></div>
+    <div class="item"><code>/ai</code><span class="tag">À configurer</span></div>
   </div>
 </section>
 
@@ -192,14 +274,17 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
     <h3>Informations générales</h3>
     <div class="item"><span>Nom du bot</span><strong>N_Bot</strong></div>
     <div class="item"><span>Thème</span><strong>Rose & blanc</strong></div>
-    <div class="item"><span>Version</span><strong>0.2</strong></div>
+    <div class="item"><span>Version</span><strong>0.3</strong></div>
   </div>
 </section>
+
 </main>
 
-<footer>N_Bot · Dashboard v0.2 · Made with ♡</footer>
+<footer>N_Bot · Dashboard v0.3 · Made with ♡</footer>
 
 <script>
+const API_URL = "https://n-bot-backend.onrender.com";
+
 function showPage(id,button){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
@@ -207,12 +292,11 @@ function showPage(id,button){
   button.classList.add('active');
 }
 
-const API_URL = "https://n-bot-backend.onrender.com";
-
 async function checkBotStatus(){
   const statusElement = document.getElementById("bot-status");
   const headerStatus = document.getElementById("header-status");
   const hostingStatus = document.getElementById("hosting-status");
+  const commandStatus = document.getElementById("command-server-status");
 
   try {
     const response = await fetch(API_URL + "/status");
@@ -224,16 +308,51 @@ async function checkBotStatus(){
       statusElement.textContent = "ON";
       headerStatus.textContent = "● Serveur en ligne";
       hostingStatus.textContent = "En ligne";
+      commandStatus.textContent = "Serveur connecté";
     } else {
-      statusElement.textContent = "OFF";
-      headerStatus.textContent = "● Serveur hors ligne";
-      hostingStatus.textContent = "Indisponible";
+      throw new Error("Serveur hors ligne");
     }
   } catch (error) {
     statusElement.textContent = "OFF";
     headerStatus.textContent = "● Connexion impossible";
     hostingStatus.textContent = "Indisponible";
+    commandStatus.textContent = "Serveur indisponible";
     console.error("Erreur N_Bot :", error);
+  }
+}
+
+async function testCommand(command,button){
+  const key = command.replace("/", "");
+  const resultElement = document.getElementById("result-" + key);
+
+  resultElement.className = "result visible";
+  resultElement.textContent = "⏳ N_Bot prépare sa réponse...";
+  button.disabled = true;
+  button.textContent = "En cours...";
+
+  try {
+    const response = await fetch(API_URL + "/command", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ command: command })
+    });
+
+    if (!response.ok) throw new Error("Erreur du serveur");
+
+    const data = await response.json();
+
+    resultElement.textContent = data.response;
+    resultElement.className = "result visible";
+  } catch (error) {
+    resultElement.textContent =
+      "Oups ! Impossible de joindre N_Bot. Vérifie que le serveur est en ligne.";
+    resultElement.className = "result visible error";
+    console.error("Erreur commande :", error);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Tester";
   }
 }
 
